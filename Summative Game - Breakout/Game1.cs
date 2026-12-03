@@ -2,7 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
-namespace Summative_Game___Breakout
+namespace Summative_Game___Breakout //Maxym F.
 {
     public class Game1 : Game
     {
