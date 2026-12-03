@@ -1,13 +1,25 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Security.Authentication.ExtendedProtection;
 
 namespace Summative_Game___Breakout //Maxym F.
 {
     public class Game1 : Game
     {
+
+        
+
+
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+
+        Texture2D blockTexture;
+        
+        Texture2D ballTexture;
+       
+        Texture2D paddleTexture;
+
 
         public Game1()
         {
