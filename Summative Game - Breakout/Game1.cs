@@ -5,14 +5,28 @@ using System.Security.Authentication.ExtendedProtection;
 
 namespace Summative_Game___Breakout //Maxym F.
 {
+
+    enum Screen 
+    {
+        introScreen,
+        gameScreen
+    }
+
+
+
+
     public class Game1 : Game
     {
 
-        
-
-
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+
+        int score; //Remember to use score++ when doing the if for the ball hitting the blocks.
+
+        Rectangle window;
+        Rectangle blockRect;
+        Rectangle paddleRect;
+        Rectangle ballRect;
 
         Texture2D blockTexture;
         
@@ -20,6 +34,7 @@ namespace Summative_Game___Breakout //Maxym F.
        
         Texture2D paddleTexture;
 
+        KeyboardState keyboardState;
 
         public Game1()
         {
@@ -32,6 +47,24 @@ namespace Summative_Game___Breakout //Maxym F.
         {
             // TODO: Add your initialization logic here
 
+            score = 0;
+
+            window = new Rectangle(0, 0, 800, 600);
+
+            _graphics.PreferredBackBufferWidth = window.Width;
+            _graphics.PreferredBackBufferHeight = window.Height;
+            _graphics.ApplyChanges();
+
+
+            //    x ,  y , width, height
+            paddleRect = new Rectangle(330, 450, 150, 35);
+            ballRect = new Rectangle(360, 368, 80, 80);
+
+
+
+           
+
+
             base.Initialize();
         }
 
@@ -40,6 +73,10 @@ namespace Summative_Game___Breakout //Maxym F.
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
             // TODO: use this.Content to load your game content here
+
+            paddleTexture = Content.Load<Texture2D>("Images/paddle");
+            ballTexture = Content.Load<Texture2D>("Images/verity");
+            blockTexture = Content.Load<Texture2D>("Images/brick");
         }
 
         protected override void Update(GameTime gameTime)
@@ -57,6 +94,16 @@ namespace Summative_Game___Breakout //Maxym F.
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+
+            _spriteBatch.Draw(ballTexture, ballRect, Color.White);
+
+            _spriteBatch.Draw(paddleTexture, paddleRect, Color.White);
+
+
+
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }

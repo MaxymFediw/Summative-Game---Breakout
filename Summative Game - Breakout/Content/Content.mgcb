@@ -13,6 +13,22 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Fonts/Minecrafter.Alt.ttf
+/importer:FontImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.6.1
+/build:Fonts/Minecrafter.Alt.ttf
+
+#begin Fonts/textfont.spritefont
+/importer:FontDescriptionImporter
+/processor:LocalizedFontProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/processorParam:Version=3.8.6.1
+/build:Fonts/textfont.spritefont
+
 #begin Images/Breakout_OG-logo.jpg
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -25,6 +41,19 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.6.1
 /build:Images/Breakout_OG-logo.jpg
+
+#begin Images/brick.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:Images/brick.png
 
 #begin Images/circle (1).png
 /importer:TextureImporter
@@ -51,4 +80,17 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.6.1
 /build:Images/paddle.png
+
+#begin Images/verity.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.6.1
+/build:Images/verity.png
 
