@@ -36,6 +36,9 @@ namespace Summative_Game___Breakout //Maxym F.
 
         KeyboardState keyboardState;
 
+        Vector2 paddleSpeed;
+        Vector2 ballSpeed;
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -57,9 +60,9 @@ namespace Summative_Game___Breakout //Maxym F.
 
 
             //    x ,  y , width, height
-            paddleRect = new Rectangle(330, 450, 150, 35);
-            ballRect = new Rectangle(360, 368, 80, 80);
-
+            paddleRect = new Rectangle(365, 450, 75, 23); 
+            ballRect = new Rectangle(375, 400, 50, 50); 
+          
 
 
            
@@ -86,6 +89,56 @@ namespace Summative_Game___Breakout //Maxym F.
 
             // TODO: Add your update logic here
 
+            keyboardState = Keyboard.GetState();
+
+            paddleSpeed = new Vector2(0, 0);
+           ballSpeed = new Vector2(2, 2);
+            
+           
+            //Paddle:
+
+            if (keyboardState.IsKeyDown(Keys.A) && paddleRect.X <= window.Width) 
+            {
+                paddleSpeed.X += -3;
+            }
+
+            if (keyboardState.IsKeyDown(Keys.D) && paddleRect.X < window.Width) 
+            {
+                paddleSpeed.X += 3;
+            }
+
+            if (paddleRect.X == window.Width) 
+            {
+                paddleSpeed.X += 0;
+            }
+
+            if (paddleRect.Right >= window.Width) 
+            {
+                paddleSpeed.X += 0;
+            }
+
+
+            //Ball:
+
+            if (ballRect.Bottom >= window.Width || ballRect.Top <= 0) 
+            {
+                ballSpeed.Y *= -1;
+            }
+
+            if (ballRect.Right >= window.Width || ballRect.Left <= 0) 
+            {
+                ballSpeed.X *= -1;
+            }
+
+            if (ballRect.X < window.Width) //Reset after going beyond boarder
+            {
+                
+            }
+
+
+            paddleRect.Offset(paddleSpeed);
+            ballRect.Offset(ballSpeed);
+           
             base.Update(gameTime);
         }
 
