@@ -28,6 +28,8 @@ namespace Summative_Game___Breakout //Maxym F.
         Rectangle paddleRect;
         Rectangle ballRect;
 
+        Ball ball;
+
         Texture2D blockTexture;
         
         Texture2D ballTexture;
@@ -61,14 +63,15 @@ namespace Summative_Game___Breakout //Maxym F.
 
             //    x ,  y , width, height
             paddleRect = new Rectangle(365, 450, 75, 23); 
-            ballRect = new Rectangle(375, 400, 50, 50); 
-          
+            ballRect = new Rectangle(375, 400, 50, 50);
 
 
            
 
 
             base.Initialize();
+            ball = new Ball((ballTexture, new) Vector2(2, 2, ballRect)); //balright
+
         }
 
         protected override void LoadContent()
@@ -92,7 +95,7 @@ namespace Summative_Game___Breakout //Maxym F.
             keyboardState = Keyboard.GetState();
 
             paddleSpeed = new Vector2(0, 0);
-           ballSpeed = new Vector2(2, 2);
+            ballSpeed = new Vector2(2, 2);
             
            
             //Paddle:
@@ -107,34 +110,36 @@ namespace Summative_Game___Breakout //Maxym F.
                 paddleSpeed.X += 3;
             }
 
-            if (paddleRect.X == window.Width) 
+            if (paddleRect.Left <= window.Left) 
             {
-                paddleSpeed.X += 0;
+                paddleSpeed.X += 3;
             }
 
             if (paddleRect.Right >= window.Width) 
             {
-                paddleSpeed.X += 0;
+                paddleSpeed.X += -3;
             }
 
 
             //Ball:
 
-            if (ballRect.Bottom >= window.Width || ballRect.Top <= 0) 
+            
+
+            if (ballRect.Right >= window.Right || ballRect.Bottom <= window.Bottom) 
+            {
+                ballSpeed.Y *= -1; 
+            }
+
+            if (ballRect.Left <= window.Left || ballRect.Top >= window.Top) 
             {
                 ballSpeed.Y *= -1;
             }
 
-            if (ballRect.Right >= window.Width || ballRect.Left <= 0) 
-            {
-                ballSpeed.X *= -1;
-            }
+            
 
-            if (ballRect.X < window.Width) //Reset after going beyond boarder
-            {
-                
-            }
+         
 
+            ball.Update(window);
 
             paddleRect.Offset(paddleSpeed);
             ballRect.Offset(ballSpeed);
@@ -150,7 +155,7 @@ namespace Summative_Game___Breakout //Maxym F.
 
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(ballTexture, ballRect, Color.White);
+            ball.Draw(_spriteBatch);
 
             _spriteBatch.Draw(paddleTexture, paddleRect, Color.White);
 
