@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
 using System.Security.Authentication.ExtendedProtection;
 
 namespace Summative_Game___Breakout //Maxym F.
@@ -27,6 +28,8 @@ namespace Summative_Game___Breakout //Maxym F.
         Rectangle blockRect;
         Rectangle paddleRect;
         Rectangle ballRect;
+
+        List<Block> blocks;
 
         Ball ball;
 
@@ -64,13 +67,24 @@ namespace Summative_Game___Breakout //Maxym F.
             //    x ,  y , width, height
             paddleRect = new Rectangle(365, 450, 75, 23); 
             ballRect = new Rectangle(375, 400, 50, 50);
+            blockRect = new Rectangle();
 
 
            
-
+            blocks = new List<Block>();
 
             base.Initialize();
-            ball = new Ball((ballTexture, new) Vector2(2, 2, ballRect)); //balright
+
+            for (int x = 0; x < (window.Width - 100) / 100; x++) 
+            {
+                for (int y = 0; y < 5; y++) 
+                {
+                    blocks.Add(new Block(new Rectangle(105 * x + 35 , 50 * y + 50, 100, 25), blockTexture));
+
+                }
+            }
+
+            //ball = new Ball((ballTexture, ballRect)); //balright
 
         }
 
@@ -135,11 +149,11 @@ namespace Summative_Game___Breakout //Maxym F.
                 ballSpeed.Y *= -1;
             }
 
-            
 
-         
 
-            ball.Update(window);
+
+
+            //ball.Update(window);
 
             paddleRect.Offset(paddleSpeed);
             ballRect.Offset(ballSpeed);
@@ -155,11 +169,14 @@ namespace Summative_Game___Breakout //Maxym F.
 
             _spriteBatch.Begin();
 
-            ball.Draw(_spriteBatch);
+            //ball.Draw(_spriteBatch);
 
             _spriteBatch.Draw(paddleTexture, paddleRect, Color.White);
 
-
+            foreach (Block block in blocks) 
+            {
+                block.Draw(_spriteBatch);
+            }
 
             _spriteBatch.End();
 

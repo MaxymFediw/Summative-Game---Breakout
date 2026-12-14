@@ -17,10 +17,10 @@ namespace Summative_Game___Breakout
         private Rectangle _rect;
         private Texture2D _texture;
 
-        public Ball(Texture2D ballTexture, Vector2 speed, Rectangle location) 
+        public Ball(Texture2D ballTexture, Rectangle location) 
         {
             
-            _speed = speed;
+            
             _rect = location;
             
             _texture = ballTexture;
