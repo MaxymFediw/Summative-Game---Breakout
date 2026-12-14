@@ -22,6 +22,7 @@ namespace Summative_Game___Breakout
         {
             _rect = location;
             _texture = texture;
+
         }
 
         public void Draw(SpriteBatch spriteBatch) 
