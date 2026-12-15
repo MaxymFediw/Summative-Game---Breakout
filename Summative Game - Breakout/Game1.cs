@@ -84,7 +84,7 @@ namespace Summative_Game___Breakout //Maxym F.
                 }
             }
 
-            //ball = new Ball((ballTexture, ballRect)); //balright
+            ball = new Ball(ballTexture, ballRect);
 
         }
 
@@ -138,22 +138,24 @@ namespace Summative_Game___Breakout //Maxym F.
             //Ball:
 
             
-
-            if (ballRect.Right >= window.Right || ballRect.Bottom <= window.Bottom) 
-            {
-                ballSpeed.Y *= -1; 
-            }
-
-            if (ballRect.Left <= window.Left || ballRect.Top >= window.Top) 
-            {
-                ballSpeed.Y *= -1;
-            }
+            
 
 
+            //if (ballRect.Right >= window.Right || ballRect.Bottom <= window.Bottom) 
+            //{
+            //    ballSpeed.Y *= -1; 
+            //}
+
+            //if (ballRect.Left <= window.Left || ballRect.Top >= window.Top) 
+            //{
+            //    ballSpeed.Y *= -1;
+            //}
 
 
+            
 
-            //ball.Update(window);
+
+            ball.Update(window);
 
             paddleRect.Offset(paddleSpeed);
             ballRect.Offset(ballSpeed);
@@ -169,7 +171,7 @@ namespace Summative_Game___Breakout //Maxym F.
 
             _spriteBatch.Begin();
 
-            //ball.Draw(_spriteBatch);
+            
 
             _spriteBatch.Draw(paddleTexture, paddleRect, Color.White);
 
@@ -177,6 +179,8 @@ namespace Summative_Game___Breakout //Maxym F.
             {
                 block.Draw(_spriteBatch);
             }
+
+            ball.Draw(_spriteBatch);
 
             _spriteBatch.End();
 

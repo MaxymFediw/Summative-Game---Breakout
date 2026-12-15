@@ -17,26 +17,29 @@ namespace Summative_Game___Breakout
         private Rectangle _rect;
         private Texture2D _texture;
 
-        public Ball(Texture2D ballTexture, Rectangle location) 
+        public Ball(Texture2D ballTexture, Rectangle ballRect) 
         {
             
             
-            _rect = location;
+            _rect = ballRect;
             
             _texture = ballTexture;
-            
 
+         //                      x, y
+            _speed = new Vector2(0, -2);
         }
         
         public void Update(Rectangle window)
         {
             _rect.X += (int)_speed.X;
+            _rect.Y += (int)_speed.Y;
 
-            //if (window.Contains != ) 
-            //{
-                
-            //}
+            if (_rect.Top <= window.Top && _rect.Bottom >= window.Bottom) 
+            {
+                _speed.Y *= -1;
+            }
 
+           
 
         }
 
