@@ -10,7 +10,9 @@ namespace Summative_Game___Breakout //Maxym F.
     enum Screen 
     {
         introScreen,
-        gameScreen
+        gameScreen,
+        winnerScreen,
+        loserScreen
     }
 
 
@@ -137,25 +139,25 @@ namespace Summative_Game___Breakout //Maxym F.
 
             //Ball:
 
-            
+
             
 
 
-            //if (ballRect.Right >= window.Right || ballRect.Bottom <= window.Bottom) 
+            //if (ballRect.Right >= window.Right || ballRect.Bottom <= window.Bottom)
             //{
-            //    ballSpeed.Y *= -1; 
+            //    ballSpeed.Y *= -1;
             //}
 
-            //if (ballRect.Left <= window.Left || ballRect.Top >= window.Top) 
+            //if (ballRect.Left <= window.Left || ballRect.Top >= window.Top)
             //{
             //    ballSpeed.Y *= -1;
             //}
 
 
-            
 
 
-            ball.Update(window);
+
+            ball.Update(window, paddleRect);
 
             paddleRect.Offset(paddleSpeed);
             ballRect.Offset(ballSpeed);
