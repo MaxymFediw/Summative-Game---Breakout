@@ -18,7 +18,9 @@ namespace Summative_Game___Breakout
         private Rectangle _rect;
         private Texture2D _texture;
         private Rectangle _paddleRect;
-        public bool _paddleMovementRight;
+        private bool _paddleMovementRight;
+        private bool _paddleMovementLeft;
+        private bool _collision;
 
         KeyboardState keyboardState;
 
@@ -35,6 +37,8 @@ namespace Summative_Game___Breakout
         {
 
             _paddleMovementRight = false;
+            _paddleMovementLeft = false;
+            _collision = false;
             
             _rect = ballRect;
             
@@ -60,6 +64,12 @@ namespace Summative_Game___Breakout
             if (_rect.Bottom == paddleRect.Top && (_rect.Left <= paddleRect.Right && _rect.Right >= paddleRect.Left))
             {
                 _speed.Y *= -1;
+                _collision = true;
+            }
+
+            else 
+            {
+                _collision = false;
             }
 
             if (_rect.Top <= window.Top)
@@ -67,20 +77,42 @@ namespace Summative_Game___Breakout
                 _speed.Y *= -1;
             }
 
-            if (_rect.Right == window.Right || _rect.Left == window.Left) 
+            if (_rect.Right >= window.Right || _rect.Left <= window.Left) 
             {
-                _speed.Y *= -1;
+                _speed.X *= -1;
             }
 
-            if (keyboardState.IsKeyDown(Keys.D)) 
+            if (keyboardState.IsKeyDown(Keys.D))
             {
                 _paddleMovementRight = true;
             }
 
-            if (_paddleMovementRight = true || _rect.Bottom == paddleRect.Top && (_rect.Left <= paddleRect.Right && _rect.Right >= paddleRect.Left)) 
+            else 
+            {
+                _paddleMovementRight = false;
+            }
+
+            if (keyboardState.IsKeyDown(Keys.A))
+            {
+                _paddleMovementLeft = true;
+            }
+
+            else 
+            {
+                _paddleMovementLeft = false;
+            }
+
+            if (_paddleMovementRight == true && _collision == true)
             {
                 _speed.X += 1;
             }
+
+            if (_paddleMovementLeft == true && _collision == true)
+            {
+                _speed.X -= 1;
+            }
+
+            
 
             //Fix ts ^^
         }
